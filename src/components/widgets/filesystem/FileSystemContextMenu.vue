@@ -42,6 +42,18 @@
             </v-list-item>
 
             <v-list-item
+              v-if="canSchedule"
+              @click="$emit('schedule', file)"
+            >
+              <v-list-item-icon>
+                <v-icon>$clock</v-icon>
+              </v-list-item-icon>
+              <v-list-item-content>
+                <v-list-item-title>{{ $t('app.scheduled_prints.btn.schedule') }}</v-list-item-title>
+              </v-list-item-content>
+            </v-list-item>
+
+            <v-list-item
               v-if="canPreheat"
               :disabled="!printerReady"
               @click="$emit('preheat', file)"
@@ -301,6 +313,10 @@ export default class FileSystemContextMenu extends Mixins(StateMixin, FilesMixin
       this.isGcodesRootWithAcceptedFiles &&
       this.$typedGetters['server/componentSupport']('job_queue')
     )
+  }
+
+  get canSchedule(): boolean {
+    return this.canPrint && this.$typedState.scheduledPrints.connected === true
   }
 
   get canRefreshMetadata(): boolean {

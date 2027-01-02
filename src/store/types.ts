@@ -21,6 +21,7 @@ import type { mmu } from './mmu'
 import type { notifications } from './notifications'
 import type { power } from './power'
 import type { printer } from './printer'
+import type { scheduledPrints } from './scheduledPrints'
 import type { sensors } from './sensors'
 import type { server } from './server'
 import type { socket } from './socket'
@@ -57,6 +58,7 @@ type RootModulesType = {
   timelapse: typeof timelapse
   webcams: typeof webcams
   jobQueue: typeof jobQueue
+  scheduledPrints: typeof scheduledPrints
   spoolman: typeof spoolman
   mmu: typeof mmu
   sensors: typeof sensors

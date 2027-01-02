@@ -21,6 +21,7 @@ const MODULES_TO_RESET_ON_DROP = [
   'power',
   'webcams',
   'jobQueue',
+  'scheduledPrints',
   'wait',
   'gcodePreview',
   'extensions'
@@ -399,6 +400,7 @@ export const actions = {
     payload: Moonraker.NotificationPayload<'notify_history_changed'>
   ) {
     dispatch('history/onHistoryChange', payload, { root: true })
+    dispatch('scheduledPrints/onHistoryChange', undefined, { root: true })
   },
 
   async notifyCpuThrottled(
@@ -497,6 +499,10 @@ export const actions = {
     payload: Moonraker.NotificationPayload<'notify_job_queue_changed'>
   ) {
     dispatch('jobQueue/onJobQueueChanged', payload, { root: true })
+  },
+
+  async notifyScheduledPrintsChanged({ dispatch }) {
+    dispatch('scheduledPrints/refresh', undefined, { root: true })
   },
 
   async notifyActiveSpoolSet(

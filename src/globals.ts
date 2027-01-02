@@ -288,6 +288,7 @@ export const Globals = Object.freeze({
     announcements: { name: 'announcements', dispatch: 'announcements/init' },
     webcams: { name: 'webcam', dispatch: 'webcams/init' },
     jobQueue: { name: 'job_queue', dispatch: 'jobQueue/init' },
+    scheduledPrints: { name: 'scheduled_prints', dispatch: 'scheduledPrints/init' },
     spoolman: { name: 'spoolman', dispatch: 'spoolman/init' },
     sensors: { name: 'sensor', dispatch: 'sensors/init' },
     extensions: { name: 'extensions', dispatch: 'extensions/init' }

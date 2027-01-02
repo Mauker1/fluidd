@@ -632,6 +632,57 @@ export const SocketActions = {
     })
   },
 
+  serverScheduledPrintsStatus(options?: RequestOptions) {
+    return baseEmit('server.scheduled_prints.status', { ...options })
+  },
+
+  serverScheduledPrintsList(options?: RequestOptions) {
+    return baseEmit('server.scheduled_prints.list', { ...options })
+  },
+
+  serverScheduledPrintsPrinter(options?: RequestOptions) {
+    return baseEmit('server.scheduled_prints.printer', { ...options })
+  },
+
+  serverScheduledPrintsFile(filename: string, options?: RequestOptions) {
+    return baseEmit('server.scheduled_prints.file', {
+      ...options,
+      params: {
+        filename
+      }
+    })
+  },
+
+  serverScheduledPrintsAdd(job: Moonraker.ScheduledPrints.JobRequest, options?: RequestOptions) {
+    return baseEmit('server.scheduled_prints.add', {
+      ...options,
+      params: job
+    })
+  },
+
+  serverScheduledPrintsUpdate(
+    jobId: string,
+    job: Moonraker.ScheduledPrints.JobRequest,
+    options?: RequestOptions
+  ) {
+    return baseEmit('server.scheduled_prints.update', {
+      ...options,
+      params: {
+        ...job,
+        job_id: jobId
+      }
+    })
+  },
+
+  serverScheduledPrintsCancel(jobId: string, options?: RequestOptions) {
+    return baseEmit('server.scheduled_prints.cancel', {
+      ...options,
+      params: {
+        job_id: jobId
+      }
+    })
+  },
+
   /**
    * Loads the metadata for a given filepath.
    * Expects the full path including root.

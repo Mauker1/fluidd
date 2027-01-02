@@ -49,6 +49,7 @@ import MmuCard from '@/components/widgets/mmu/MmuCard.vue'
 import OutputsCard from '@/components/widgets/outputs/OutputsCard.vue'
 import RetractCard from '@/components/widgets/retract/RetractCard.vue'
 import RunoutSensorsCard from '@/components/widgets/runout-sensors/RunoutSensorsCard.vue'
+import ScheduledPrintsCard from '@/components/widgets/scheduled-prints/ScheduledPrintsCard.vue'
 import SensorsCard from '@/components/widgets/sensors/SensorsCard.vue'
 import SpoolmanCard from '@/components/widgets/spoolman/SpoolmanCard.vue'
 import PrinterStatusCard from '@/components/widgets/status/PrinterStatusCard.vue'
@@ -72,6 +73,7 @@ import type { LayoutConfig, LayoutContainer } from '@/store/layout/types'
     BedMeshCard,
     GcodePreviewCard,
     JobQueueCard,
+    ScheduledPrintsCard,
     SpoolmanCard,
     MmuCard,
     SensorsCard,
@@ -128,6 +130,10 @@ export default class Dashboard extends Mixins(StateMixin) {
 
   get supportsJobQueue(): boolean {
     return this.$typedGetters['server/componentSupport']('job_queue')
+  }
+
+  get supportsScheduledPrints(): boolean {
+    return this.$typedGetters['server/componentSupport']('scheduled_prints')
   }
 
   get supportsBedMesh(): boolean {
@@ -228,6 +234,7 @@ export default class Dashboard extends Mixins(StateMixin) {
     if (item.id === 'outputs-card' && !this.hasOutputs) return true
     if (item.id === 'printer-status-card' && !this.klippyReady) return true
     if (item.id === 'job-queue-card' && !this.supportsJobQueue) return true
+    if (item.id === 'scheduled-prints-card' && !this.supportsScheduledPrints) return true
     if (item.id === 'retract-card' && !this.firmwareRetractionEnabled) return true
     if (item.id === 'bed-mesh-card' && !this.supportsBedMesh) return true
     if (item.id === 'beacon-card' && !this.supportsBeacon) return true

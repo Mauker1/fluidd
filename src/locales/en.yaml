@@ -786,6 +786,48 @@ app:
       possible_print_failure: This may lead to a failed print
     url:
       stepper_driver_overheating: '%{klipperDomain}/TMC_Drivers.html#tmc-reports-error-ot1overtemperror'
+  scheduled_prints:
+    btn:
+      open_page: Open Print Scheduler
+      schedule: Schedule print
+    label:
+      bed_will_be_clear: The bed will be clear
+      file: File
+      level_bed: Level the bed
+      nozzle: '{diameter} mm nozzle'
+      nozzle_high_flow: '{diameter} mm nozzle, high flow'
+      record_timelapse: Record a timelapse
+      settled: Already settled
+      start_at: Start at
+      toolhead: T{index} {material}
+      toolhead_empty: T{index} empty
+      toolhead_for_slot: Slot {slot} {material}
+    msg:
+      accept_material: >-
+        Slot {slot} was sliced for {wanted} and T{toolhead} holds {loaded}. Print it anyway.
+      bed_hint: The printer cannot see its bed, so this is your word, not a check
+      confirm_cancel: Cancel the scheduled print of {filename}?
+      did_not_run: Did not run. {reason}
+      disconnected: The print scheduler is not running
+      filament_short: T{toolhead} has about {left} g left, and this print needs about {needed} g
+      finish: Should finish around {finish}
+      finish_range: Should finish between {from} and {to}
+      finish_without_setup: Should finish around {finish}, not counting the printer's setup
+      hold_bed: The printer still shows a finished print. Open Print Scheduler to answer.
+      hold_map: Nobody has confirmed its toolheads yet. Edit it to confirm them.
+      hold_silence: The scheduler was off for a while. Open Print Scheduler to confirm this print.
+      hold_toolheads: The toolheads no longer hold what they did. Edit it to choose again.
+      no_jobs: Nothing scheduled
+      nozzle_mismatch: >-
+        T{toolhead} has a {nozzle}, which this file was not sliced for. The printer may refuse it.
+      overlap: An earlier print may still be running when this one is due, and it would not start
+      printer_says: 'Started {started}. The printer says: {status}'
+      scheduled: '{filename} is scheduled for {start}'
+      started: Started {started}
+      toolheads_planned: Picked by color and material
+    title:
+      edit: Edit scheduled print
+      scheduled_prints: Scheduled Prints
   setting:
     btn:
       add_camera: Add Camera

@@ -25,6 +25,7 @@ import { mmu } from './mmu'
 import { notifications } from './notifications'
 import { power } from './power'
 import { printer } from './printer'
+import { scheduledPrints } from './scheduledPrints'
 import { sensors } from './sensors'
 import { server } from './server'
 import { socket } from './socket'
@@ -62,6 +63,7 @@ export const storeOptions = {
     timelapse,
     webcams,
     jobQueue,
+    scheduledPrints,
     spoolman,
     mmu,
     sensors,

@@ -80,6 +80,7 @@
       @perform-time-analysis="handlePerformTimeAnalysis"
       @view-thumbnail="handleViewThumbnail"
       @enqueue="handleEnqueue"
+      @schedule="handleSchedule"
       @create-zip="handleCreateZip"
     />
 
@@ -133,6 +134,12 @@
       :root="currentRoot"
       @path-change="loadFiles"
     />
+
+    <schedule-print-dialog
+      v-if="scheduleDialogState.open"
+      v-model="scheduleDialogState.open"
+      :filename="scheduleDialogState.filename"
+    />
   </v-card>
 </template>
 
@@ -164,6 +171,7 @@ import {
 } from '@/util/file-data-transfer'
 import { getFilesFromDataTransfer, hasFilesInDataTransfer } from '@/util/file-system-entry'
 import { gcode } from '@/util/gcode-helpers'
+import SchedulePrintDialog from '../scheduled-prints/SchedulePrintDialog.vue'
 import FileEditorDialog from './FileEditorDialog.vue'
 import FileNameDialog from './FileNameDialog.vue'
 import FilePreviewDialog from './FilePreviewDialog.vue'
@@ -188,7 +196,8 @@ import FileSystemToolbar from './FileSystemToolbar.vue'
     FileEditorDialog,
     FileNameDialog,
     FileSystemGoToFileDialog,
-    FilePreviewDialog
+    FilePreviewDialog,
+    SchedulePrintDialog
   }
 })
 export default class FileSystem extends Mixins(
@@ -257,6 +266,11 @@ export default class FileSystem extends Mixins(
   }
 
   // Maintains the name change dialog state.
+  scheduleDialogState = {
+    open: false,
+    filename: ''
+  }
+
   fileNameDialogState: any = {
     open: false,
     title: '',
@@ -1215,6 +1229,15 @@ export default class FileSystem extends Mixins(
 
     if (filenames.length > 0) {
       SocketActions.serverJobQueuePostJob(filenames)
+    }
+  }
+
+  handleSchedule(file: AppFile) {
+    if (this.disabled) return
+
+    this.scheduleDialogState = {
+      open: true,
+      filename: file.path ? `${file.path}/${file.filename}` : file.filename
     }
   }
 
